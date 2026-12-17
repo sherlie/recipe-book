@@ -3,98 +3,233 @@ import { createTag } from "../model/tagsModel.ts";
 
 export async function populateDB() {
   await createRecipe({
-    name: "Spaghetti Bolognese",
-    method: "Boil pasta, open jar of sauce",
+    name: "Lemon Cookies",
+    method:
+      "Mix dough. Make 13 dough balls, roll in coat. Chill for at least 1 hour. Bake at 150 C for 13 minutes.",
     components: [
       {
-        name: "Pasta",
+        name: "Dough",
         ingredients: [
           {
-            name: "Spaghetti",
-            amount: 400,
+            name: "butter",
+            amount: 180,
             unit: "g",
           },
           {
-            name: "Salt",
+            name: "sugar",
+            amount: 150,
+            unit: "g",
+          },
+          {
+            name: "lemon zest",
             amount: 1,
-            unit: "tbsp",
+          },
+          {
+            name: "lemon juice",
+            amount: 35,
+            unit: "g",
+          },
+          {
+            name: "egg",
+            amount: 1,
+          },
+          {
+            name: "egg yolk",
+            amount: 1,
+          },
+          {
+            name: "soda",
+            amount: 5,
+            unit: "g",
+          },
+          {
+            name: "flour",
+            amount: 360,
+            unit: "g",
           },
         ],
       },
       {
-        name: "Bolognese Sauce",
+        name: "coat",
         ingredients: [
           {
-            name: "Ground beef",
-            amount: 500,
-            unit: "g",
-          },
-          {
-            name: "Onion",
+            name: "lemon zest",
             amount: 1,
           },
           {
-            name: "Garlic cloves",
-            amount: 2,
-          },
-          {
-            name: "Crushed tomatoes",
-            amount: 400,
+            name: "sugar",
+            amount: 80,
             unit: "g",
-          },
-          {
-            name: "Olive oil",
-            amount: 2,
-            unit: "tbsp",
           },
         ],
       },
     ],
   });
   await createRecipe({
-    name: "Cheesecake",
-    method: "Bake the cheesecake",
+    name: "Cutting Cookies",
+    method:
+      "Mix dough, divide into 5 parts. To each part, add one of the mix-ins. Refrigerate dough, cut, and bake at 170C for 14 minutes.",
     components: [
       {
-        name: "Crust",
+        name: "Dough",
         ingredients: [
           {
-            name: "Digestive biscuits",
-            amount: 200,
+            name: "flour",
+            amount: 600,
             unit: "g",
           },
           {
-            name: "Butter",
-            amount: 100,
+            name: "starch",
+            amount: 120,
+            unit: "g",
+          },
+          {
+            name: "butter",
+            amount: 300,
+            unit: "g",
+          },
+          {
+            name: "sugar",
+            amount: 220,
+            unit: "g",
+          },
+          {
+            name: "yolks",
+            amount: 80,
+            unit: "g",
+          },
+          {
+            name: "eggs",
+            amount: 110,
+            unit: "g",
+          },
+          {
+            name: "salt",
+            amount: 6,
             unit: "g",
           },
         ],
       },
       {
-        name: "Filling",
+        name: "Pistachio",
         ingredients: [
           {
-            name: "Cream cheese",
-            amount: 600,
+            name: "pistachio cream",
+            amount: 20,
             unit: "g",
           },
           {
-            name: "Sugar",
-            amount: 150,
+            name: "pistachio",
+            amount: 20,
+            unit: "g",
+          },
+        ],
+      },
+      {
+        name: "Cappuccino",
+        ingredients: [
+          {
+            name: "coffee",
+            amount: 6,
             unit: "g",
           },
           {
-            name: "Eggs",
-            amount: 3,
+            name: "milk chocolate",
+            amount: 20,
+            unit: "g",
           },
+        ],
+      },
+      {
+        name: "Orange & Nuts",
+        ingredients: [
           {
-            name: "Vanilla extract",
+            name: "orange zest",
             amount: 1,
+          },
+          {
+            name: "walnuts",
+            amount: 20,
+            unit: "g",
+          },
+        ],
+      },
+      {
+        name: "Cranberries & White Chocolate",
+        ingredients: [
+          {
+            name: "cranberries",
+            amount: 20,
+            unit: "g",
+          },
+          {
+            name: "white chocolate",
+            amount: 20,
+            unit: "g",
+          },
+        ],
+      },
+      {
+        name: "Orange & Chocolate",
+        ingredients: [
+          {
+            name: "orange zest",
+            amount: 1,
+          },
+          {
+            name: "dark chocolate",
+            amount: 20,
+            unit: "g",
+          },
+        ],
+      },
+    ],
+  });
+  await createRecipe({
+    name: "Chocolate Chip Cookies",
+    method:
+      "Mix everything, bake at 175C for 10 minutes.",
+    components: [
+      {
+        name: "Dough",
+        ingredients: [
+          {
+            name: "egg",
+            amount: 1,
+          },
+          {
+            name: "butter",
+            amount: 113,
+            unit: "g",
+          },
+          {
+            name: "sugar",
+            amount: 110,
+            unit: "g",
+          },
+          {
+            name: "baking soda",
+            amount: 0.5,
             unit: "tsp",
           },
           {
-            name: "Sour cream",
-            amount: 150,
+            name: "baking powder",
+            amount: 0.5,
+            unit: "tsp",
+          },
+          {
+            name: "cinnamon",
+            amount: 2,
+            unit: "tsp",
+          },
+          {
+            name: "flour",
+            amount: 180,
+            unit: "g",
+          },
+          {
+            name: "chocolate, crushed",
+            amount: 200,
             unit: "g",
           },
         ],
