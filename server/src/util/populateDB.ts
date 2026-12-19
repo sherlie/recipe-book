@@ -68,7 +68,7 @@ export async function populateDB() {
   await createRecipe({
     name: "Cutting Cookies",
     method:
-      "Mix dough, divide into 5 parts. To each part, add one of the mix-ins. Refrigerate dough, cut, and bake at 170C for 14 minutes.",
+      "Mix dough, divide into 5 parts (about 280g each). To each part, add one of the mix-ins. Refrigerate dough, cut, and bake at 170C for 14 minutes.",
     components: [
       {
         name: "Dough",

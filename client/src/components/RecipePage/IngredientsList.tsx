@@ -6,6 +6,10 @@ interface IngredientsListProps {
   components: Component[];
 }
 
+function round(amount: number) {
+  return amount > 5 ? Math.round(amount) : Math.round(amount * 100)/100;
+}
+
 export const IngredientsList = ({ multiplier, components }: IngredientsListProps) => {
   return (
     <div className={wrapper}>
@@ -16,7 +20,7 @@ export const IngredientsList = ({ multiplier, components }: IngredientsListProps
           <ul>
             {component.ingredients.map(ingredient => 
               <li key={ingredient.id}>
-                {multiplier * ingredient.amount} {ingredient.unit} {ingredient.name}
+                {round(multiplier * ingredient.amount)} {ingredient.unit} {ingredient.name}
               </li>
             )}
           </ul>
