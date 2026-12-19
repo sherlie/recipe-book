@@ -17,8 +17,7 @@ export const postRecipe: RouteOptions = {
   },
   handler: async (request, reply) => {
     const { name, method, tags, components } = request.body as PostRecipeRoute["Body"];
-
-    /* todo - handle ingredients & tags */
+    /* todo - handle tags */
     const recipe = await createRecipe({ name, method, tags, components });
 
     reply.status(200).send(recipe);

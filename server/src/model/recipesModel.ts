@@ -98,10 +98,10 @@ export async function createRecipe({ name, method, tags, components }: CreateRec
   await database.transaction(async (trx) => {
     /* todo - handle tags */
     await trx("recipes").insert(createdRecipe);
-    if (components) {
+    if (components?.length) {
       await createComponents(createdRecipe.id, components, trx);
     }
-    if (tags) {
+    if (tags?.length) {
       await createRecipeTags(createdRecipe.id, tags, trx);
     }
   });

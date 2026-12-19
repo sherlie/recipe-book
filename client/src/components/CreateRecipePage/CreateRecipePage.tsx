@@ -51,7 +51,7 @@ export const CreateRecipePage = () => {
   const addRecipeMutation = useAddRecipe();
   const updateRecipeMutation = useUpdateRecipe();
 
-  function handleCreateRecipe() {
+  async function handleCreateRecipe() {
     const recipe = {
       name: name.trim(),
       method: method.trim(),
@@ -66,7 +66,8 @@ export const CreateRecipePage = () => {
       tags: tags,
     } satisfies CreateFullRecipe;
 
-    addRecipeMutation.mutate(recipe);
+    const createdRecipe = await addRecipeMutation.mutateAsync(recipe);
+    navigate(routeBuilder(AppRoute.Recipe, createdRecipe.id))
   }
 
   function handleUpdateRecipe() {
