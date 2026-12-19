@@ -145,8 +145,10 @@ export async function updateComponents(
         for (const component of patch.components) {
           const { id, recipeId, name } = component;
 
-          await updateIngredients(component.patchIngredients, connection);
-          
+          if(component.patchIngredients) {
+            await updateIngredients(component.patchIngredients, connection);
+          }
+
           if (name) {
             await connection("components")
               .where("id", id)

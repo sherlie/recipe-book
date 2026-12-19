@@ -19,10 +19,11 @@ import { input, pageWrapper, submitButton } from "../../main.css";
 import { componentHeader, numberInput, textArea, wrapper } from "./CreateRecipePage.css";
 import TagForm from "./TagForm";
 import type { Tag } from "../../domain/types";
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useGetRecipe } from "../../queries/useGetRecipe";
 import type { UpdateRecipe } from "../../domain/updateTypes";
 import { useUpdateRecipe } from "../../queries/useUpdateRecipe";
+import { AppRoute, routeBuilder } from "../../routeUtils";
 
 export const CreateRecipePage = () => {
   const { id: recipeId = "" } = useParams();
@@ -35,6 +36,8 @@ export const CreateRecipePage = () => {
     createComponent(),
   ]);
   const [tags, setTags] = useState<Tag[]>([]);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (data) {
@@ -81,6 +84,8 @@ export const CreateRecipePage = () => {
 
     console.log(updatedRecipe);
     updateRecipeMutation.mutate(updatedRecipe);
+
+    navigate(routeBuilder(AppRoute.Recipe, recipeId));
   }
 
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {

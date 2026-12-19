@@ -16,7 +16,7 @@ export const UpdateComponent = Type.Object({
   id: Type.String(),
   recipeId: Type.Optional(Type.String()),
   name: Type.Optional(Type.String({ minLength: 2, maxLength: 40 })),
-  patchIngredients: Type.Array(PatchIngredients),
+  patchIngredients: Type.Optional(Type.Array(PatchIngredients)),
 });
 export type UpdateComponent = Static<typeof UpdateComponent>;
 
